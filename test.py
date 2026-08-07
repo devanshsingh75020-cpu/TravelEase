@@ -28,7 +28,6 @@ from typing import Literal
 from agents.flight import flight_agent
 from agents.hotel import hotel_agent
 from agents.itinerary import itinerary_agent
-from agents.road import road_agent
 from agents.news import news_agent
 from agents.orchestrator import TripState, orchestrator_node
 from agents.restaurant import restaurant_agent
@@ -640,7 +639,6 @@ _ALL_NODES = [
     "phase3_feedback",
     "itinerary_agent", "itinerary_hitl",
     "itinerary_feedback",
-    "road_agent",
     "skip_phase1", "skip_phase2", "skip_phase3"
 ]
 
@@ -673,7 +671,6 @@ workflow.add_node("phase3_feedback",    phase3_feedback)
 workflow.add_node("itinerary_agent",    itinerary_agent)
 workflow.add_node("itinerary_hitl",     itinerary_hitl)
 workflow.add_node("itinerary_feedback", itinerary_feedback)
-workflow.add_node("road_agent",         road_agent)
 workflow.add_node("skip_phase1",        skip_phase1)
 workflow.add_node("skip_phase2",        skip_phase2)
 workflow.add_node("skip_phase3",        skip_phase3)
