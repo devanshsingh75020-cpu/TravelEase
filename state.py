@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
-from langgraph.constants import Send
+from langgraph.types import Send
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
 from reducer import _merge

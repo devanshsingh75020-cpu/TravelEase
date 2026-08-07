@@ -16,8 +16,7 @@ At every interrupt the user can:
 from __future__ import annotations
 import uuid
 from langgraph.graph import StateGraph, START, END
-from langgraph.constants import Send
-from langgraph.types import interrupt
+from langgraph.types import interrupt, Send
 from dotenv import load_dotenv
 import langchain
 from langchain_cohere import ChatCohere
