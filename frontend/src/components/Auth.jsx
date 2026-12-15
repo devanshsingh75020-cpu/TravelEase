@@ -227,14 +227,8 @@ export default function Auth({ onLoginSuccess }) {
                   </div>
                 </div>
                 <div className="auth-home-actions">
-                  <button onClick={() => { setMode('login'); setError(''); setMessage(''); }} className="auth-button">
-                    Sign In to Dashboard
-                  </button>
-                  <button onClick={() => { setMode('signup'); setError(''); setMessage(''); }} className="auth-button secondary-btn">
-                    Create New Account
-                  </button>
-                  <button onClick={handleGuestLogin} className="auth-button secondary-btn">
-                    Continue as Guest
+                  <button onClick={handleGuestLogin} className="auth-button">
+                    Continue to Dashboard
                   </button>
                 </div>
               </div>
