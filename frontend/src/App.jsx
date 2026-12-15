@@ -65,6 +65,15 @@ export default function App() {
   useEffect(() => {
     const checkSession = async () => {
       const refreshVal = localStorage.getItem('travel_auth_refresh')
+      if (refreshVal === 'guest-refresh-token') {
+        handleTokenRefresh(
+          'guest-access-token',
+          'guest-refresh-token',
+          { id: 'guest', email: 'guest@travelease.local', name: 'Guest User', isGuest: true }
+        )
+        setAuthChecking(false)
+        return
+      }
       if (refreshVal) {
         try {
           const res = await fetch('/api/auth/refresh', {

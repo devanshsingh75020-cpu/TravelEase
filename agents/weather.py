@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -86,7 +86,7 @@ def weather_agent(state: dict) -> dict:
             condensed_count=len(condensed_weather))
 
     try:
-        llm = ChatCohere(model="command-r-08-2024", temperature=0)
+        llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
         evaluator_llm = llm.with_structured_output(WeatherForecast)
 
         eval_prompt = ChatPromptTemplate.from_messages([

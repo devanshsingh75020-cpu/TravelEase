@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -47,15 +47,20 @@ def flight_agent(state: dict) -> dict:
         if human_feedback else ""
     )
 
-    llm = ChatCohere(model="command-r-08-2024", temperature=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
 
     # IATA codes
     try:
         iata_p = ChatPromptTemplate.from_template(
             "Respond with ONLY the 3-letter uppercase IATA airport code for {city}. No explanation."
         )
-        origin_iata = (iata_p | llm).invoke({"city": origin_city}, config={"callbacks": [TelemetryCallbackHandler(tm)]}).content.strip().upper()[:3]
-        dest_iata   = (iata_p | llm).invoke({"city": dest_city}, config={"callbacks": [TelemetryCallbackHandler(tm)]}).content.strip().upper()[:3]
+        def _to_text(msg):
+            c = msg.content
+            if isinstance(c, list):
+                return "".join(p.get("text", "") if isinstance(p, dict) else str(p) for p in c)
+            return str(c)
+        origin_iata = _to_text((iata_p | llm).invoke({"city": origin_city}, config={"callbacks": [TelemetryCallbackHandler(tm)]})).strip().upper()[:3]
+        dest_iata   = _to_text((iata_p | llm).invoke({"city": dest_city}, config={"callbacks": [TelemetryCallbackHandler(tm)]})).strip().upper()[:3]
     except Exception as e:
         tm.error(f"❌ IATA lookup failed: {e}")
         return {"scraped_data": {"flights": [{"error": str(e)}]}, "status_log": [e.message for e in tm.entries], "telemetry": tm.get_entries()}

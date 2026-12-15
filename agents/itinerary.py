@@ -5,7 +5,7 @@ import operator
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv

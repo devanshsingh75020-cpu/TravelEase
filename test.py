@@ -21,7 +21,7 @@ from langgraph.constants import Send
 
 from dotenv import load_dotenv
 import langchain
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from typing import Literal
@@ -64,7 +64,7 @@ class FeedbackDecision(BaseModel):
 
 def _decide_feedback(phase: str, state: TripState) -> FeedbackDecision:
     """Use an LLM to decide whether to proceed, retry same phase, go back to orchestrator, or stop."""
-    llm = ChatCohere(model="command-r-08-2024", temperature=0, max_retries=1)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0, max_retries=3)
     structured = llm.with_structured_output(FeedbackDecision)
 
     data = state.get("scraped_data", {}) or {}

@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -97,7 +97,7 @@ def hotel_agent(state: dict) -> dict:
             condensed_count=len(condensed), vibe=vibe)
 
     try:
-        llm      = ChatCohere(model="command-r-08-2024", temperature=0)
+        llm      = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
         eval_llm = llm.with_structured_output(HotelSelection)
         eval_p   = ChatPromptTemplate.from_messages([
             ("system", f"Pick best 1 hotels according to user preferences, budget(budget provided to uh will of entire trip not just for hotel), interests. You MUST preserve the exact 'gps_coordinates' and 'nearby_places' provided in the source data. user feedback(as it provides you the real user interest so based on that filter out the hotel) should be used(if available) to adjust the ranking of hotels."),

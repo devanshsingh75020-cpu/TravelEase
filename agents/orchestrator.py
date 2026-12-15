@@ -4,7 +4,7 @@ import operator
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -91,7 +91,7 @@ def orchestrator_node(state: TripState) -> dict:
     tm = TelemetryManager("orchestrator")
     tm.info("🧠 Orchestrator: Parsing request & building execution plan...")
 
-    llm = ChatCohere(model="command-r-08-2024", temperature=0, max_retries=1)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0, max_retries=3)
     callback = TelemetryCallbackHandler(tm)
     today = datetime.now().strftime("%Y-%m-%d")
 

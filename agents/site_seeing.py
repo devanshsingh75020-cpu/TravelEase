@@ -1,7 +1,7 @@
 from __future__ import annotations
 from typing import List
 from state import TripState
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -44,7 +44,7 @@ def site_seeing_agent(state: dict) -> dict:
         lat = gps.get("latitude")
         lng = gps.get("longitude")
 
-    llm = ChatCohere(model="command-r-08-2024", temperature=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
 
     # ── Human feedback from previous HITL interrupt ──────────────────────────
     human_feedback = state.get("human_feedback", "").strip()

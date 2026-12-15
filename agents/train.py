@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -45,7 +45,7 @@ def train_agent(state: dict) -> dict:
     seat_class      = task.get("seat_class", "standard")
     train_type      = task.get("train_type", "standard")
 
-    llm = ChatCohere(model="command-r-08-2024", temperature=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
 
     tm.info(f"🚆 Route: {origin_city} → {dest_city} on {start_date} | Pref: {time_preference}, {seat_class} class")
 

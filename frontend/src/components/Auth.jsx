@@ -114,6 +114,14 @@ export default function Auth({ onLoginSuccess }) {
     }
   };
 
+  const handleGuestLogin = () => {
+    onLoginSuccess(
+      { id: 'guest', email: 'guest@travelease.local', name: 'Guest User', isGuest: true },
+      'guest-access-token',
+      'guest-refresh-token'
+    );
+  };
+
   const handleLogin = async (e) => {
     e.preventDefault();
     setError('');
@@ -224,6 +232,9 @@ export default function Auth({ onLoginSuccess }) {
                   </button>
                   <button onClick={() => { setMode('signup'); setError(''); setMessage(''); }} className="auth-button secondary-btn">
                     Create New Account
+                  </button>
+                  <button onClick={handleGuestLogin} className="auth-button secondary-btn">
+                    Continue as Guest
                   </button>
                 </div>
               </div>

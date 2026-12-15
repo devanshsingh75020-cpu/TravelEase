@@ -3,7 +3,7 @@ from __future__ import annotations
 from typing import TypedDict, List, Dict, Optional, Annotated
 from langgraph.graph import StateGraph, START, END
 from langgraph.types import Send
-from langchain_cohere import ChatCohere
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from pydantic import BaseModel, Field
 from dotenv import load_dotenv
@@ -54,7 +54,7 @@ def restaurant_agent(state: dict) -> dict:
             tm.warning("⚠️ Hotel GPS not available, falling back to city search.")
             search_location = state.get("trip_details", {}).get("destination", "Unknown")
 
-    llm = ChatCohere(model="command-r-08-2024", temperature=0)
+    llm = ChatGoogleGenerativeAI(model="gemini-3.5-flash-lite", temperature=0)
 
     # ── Human feedback from previous HITL interrupt ──────────────────────────
     human_feedback = state.get("human_feedback", "").strip()

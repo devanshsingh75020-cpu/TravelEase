@@ -66,7 +66,7 @@ export function useAgentStream({ accessToken, onAccessTokenRefresh, onFlights, o
     }
 
     let res = await fetch(url, options);
-    if (res.status === 401 || res.status === 403) {
+    if ((res.status === 401 || res.status === 403) && accessToken !== 'guest-access-token') {
       // Access token expired, attempt auto-refresh
       const refreshVal = localStorage.getItem('travel_auth_refresh');
       if (refreshVal) {
