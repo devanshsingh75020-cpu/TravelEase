@@ -8,3 +8,8 @@ __pycache__/
 
 # Logs
 *.log
+
+myenv/
+node_modules/
+__pycache__/
+.env
