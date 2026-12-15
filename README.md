@@ -1,6 +1,6 @@
 # TravelEase — Multi-Agent Travel Concierge
 
-An AI-powered multi-agent travel planning platform built with **LangGraph**, **Gemini**, **Flask**, **Express.js**, **PostgreSQL**, and **React**.
+An AI-powered multi-agent travel planning platform built with **LangGraph**, **Gemini**, **Flask**, **PostgreSQL**, and **React**.
 
 ---
 
@@ -9,9 +9,8 @@ An AI-powered multi-agent travel planning platform built with **LangGraph**, **G
 ```mermaid
 flowchart TB
     User["User (Browser :3001)"] --> Frontend["React + Vite Frontend"]
-    Frontend --> Gateway["Express Auth & Gateway (:5002)"]
-    Gateway -->|"Auth & Thread Ownership"| Postgres[("PostgreSQL (:5433)")]
-    Gateway -->|"SSE Stream & API Proxy"| Backend["Flask + LangGraph Backend (:5001)"]
+    Frontend -->|"SSE Stream & API Proxy"| Backend["Flask + LangGraph Backend (:5001)"]
+    Backend -->|"Checkpoints & State"| Postgres[("PostgreSQL (:5433)")]
     Backend --> Orchestrator["Master Orchestrator Agent"]
     Orchestrator --> Phase1["Phase 1: Transport"]
     Orchestrator --> Phase2["Phase 2: Stay & Info"]
@@ -63,7 +62,6 @@ sequenceDiagram
 | Layer | Technology |
 | :--- | :--- |
 | **Frontend** | React, Vite |
-| **Auth & Gateway** | Node.js, Express.js, JWT |
 | **AI Backend** | Python, Flask, LangGraph, `langchain-google-genai` (Gemini) |
 | **Database** | PostgreSQL (Docker) |
 | **Tools / MCP** | `travel_mcp` (Flights, Trains, Hotels, Weather, News, Maps) |
@@ -92,14 +90,7 @@ pip install -r requirements.txt
 python server.py
 ```
 
-### 4. Start Express Auth Gateway (`:5002`)
-```bash
-cd express-auth
-npm install
-npm run start
-```
-
-### 5. Start React Frontend (`:3001`)
+### 4. Start React Frontend (`:3001`)
 ```bash
 cd frontend
 npm install
